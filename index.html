@@ -4,90 +4,128 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#55b83f">
+  <meta name="description" content="Jelajah Organ Tubuh: game edukasi IPA kelas V SD untuk mengenal organ tubuh manusia beserta fungsinya.">
   <title>Jelajah Organ Tubuh — Petualangan Sains</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="sky-decor decor-one"></div><div class="sky-decor decor-two"></div>
+  <div class="sky-decor decor-one" aria-hidden="true"></div>
+  <div class="sky-decor decor-two" aria-hidden="true"></div>
+
   <header class="topbar">
-    <a class="brand" href="#" id="brandHome"><span class="brand-mark">🧬</span><span>Jelajah<span class="brand-light">Organ</span></span></a>
+    <a class="brand" href="#" id="brandHome" aria-label="Kembali ke halaman awal">
+      <span class="brand-mark" aria-hidden="true">🧬</span>
+      <span>Jelajah<span class="brand-light">Organ</span></span>
+    </a>
     <div class="top-actions">
-      <div class="score-pill">⭐ <span id="totalScore">0</span> poin</div>
-      <button class="icon-btn" id="soundToggle" aria-label="Aktifkan atau matikan suara">🔊</button>
+      <div class="score-pill" title="Total poin terbaik dari semua misi">⭐ <span id="totalScore">0</span> poin</div>
+      <button class="icon-btn" id="soundToggle" type="button" aria-pressed="true" aria-label="Matikan suara">🔊</button>
     </div>
   </header>
 
   <main id="app">
-    <section class="screen active" id="homeScreen">
+    <!-- BERANDA -->
+    <section class="screen active" id="homeScreen" aria-labelledby="homeTitle">
       <div class="home-copy">
         <span class="eyebrow">🌈 PETUALANGAN SAINS KELAS V</span>
-        <h1>Kenali Tubuhmu,<br><span>Jadi Penjelajah Hebat!</span></h1>
+        <h1 id="homeTitle">Kenali Tubuhmu,<br><span>Jadi Penjelajah Hebat!</span></h1>
         <p class="lead">Ayo bertualang ke dalam tubuh manusia! Temukan organ, pelajari tugasnya, dan selesaikan 5 misi seru.</p>
-        <button class="big-button" id="startButton">Mulai Petualangan <span>➜</span></button>
+        <div class="home-buttons">
+          <button class="big-button" id="startButton" type="button">Mulai Petualangan <span aria-hidden="true">➜</span></button>
+          <button class="secondary-button" id="atlasButton" type="button">📖 Kartu Organ</button>
+        </div>
         <div class="home-stats"><span>🎮 5 level berbeda</span><span>🏅 5 lencana</span><span>💛 Belajar sambil bermain</span></div>
       </div>
       <div class="hero-visual">
-        <div class="hero-sun">☀️</div>
-        <div class="hero-cloud cloud-a"></div><div class="hero-cloud cloud-b"></div>
-        <div class="hero-body">
-          <svg viewBox="0 0 300 390" role="img" aria-label="Karakter tubuh manusia dengan ilustrasi organ">
-            <circle cx="150" cy="53" r="43" fill="#f5c49e" stroke="#a96d52" stroke-width="5"/>
-            <path d="M108 48 Q110 2 154 10 Q194 13 193 54 Q174 30 149 34 Q128 35 108 48" fill="#754b36"/>
-            <circle cx="136" cy="57" r="4" fill="#49352f"/><circle cx="165" cy="57" r="4" fill="#49352f"/>
-            <path d="M139 75 Q151 86 165 74" fill="none" stroke="#a94f57" stroke-width="4" stroke-linecap="round"/>
-            <path d="M116 101 Q150 88 184 101 L207 242 Q181 267 150 260 Q116 267 92 242Z" fill="#ffcf75" stroke="#b77c38" stroke-width="5"/>
-            <path d="M115 112 Q88 120 70 176 L50 241 Q47 256 62 260 Q77 263 84 245 L119 178" fill="#f5c49e" stroke="#a96d52" stroke-width="5"/>
-            <path d="M185 112 Q212 120 230 176 L250 241 Q253 256 238 260 Q223 263 216 245 L181 178" fill="#f5c49e" stroke="#a96d52" stroke-width="5"/>
-            <path d="M119 254 L111 352 Q109 370 127 370 Q144 370 146 352 L153 274 L160 352 Q162 370 180 370 Q198 370 196 352 L181 254" fill="#5d8edb" stroke="#345e9e" stroke-width="5"/>
-            <path d="M135 116 L135 148 M165 116 L165 148" stroke="#d95e70" stroke-width="5" stroke-linecap="round"/>
-            <path d="M147 142 C129 123 111 145 124 164 C134 178 148 184 150 186 C153 182 176 166 176 151 C176 135 157 130 147 142Z" fill="#e95868" stroke="#a9364c" stroke-width="3"/>
-            <path d="M149 119 L149 142 M149 130 L133 147 M149 130 L166 147" stroke="#e77c8a" stroke-width="5" fill="none"/>
-            <path d="M132 190 Q110 175 111 208 Q112 235 143 228 Q151 225 150 210 Q148 194 132 190Z" fill="#f39bb0" stroke="#ad5877" stroke-width="3"/>
-            <path d="M168 190 Q190 175 189 208 Q188 235 157 228 Q149 225 150 210 Q152 194 168 190Z" fill="#f39bb0" stroke="#ad5877" stroke-width="3"/>
-            <path d="M150 187 L150 222" stroke="#a94f57" stroke-width="4"/>
-            <path d="M135 234 Q121 230 125 249 Q129 267 151 260 Q174 267 177 246 Q178 230 163 234 Q151 237 150 247 Q147 237 135 234Z" fill="#ee987c" stroke="#b85e54" stroke-width="3"/>
-            <path d="M128 272 Q116 281 130 289 Q143 296 166 288 Q183 282 170 273 Q160 268 150 277 Q139 268 128 272Z" fill="#f6b28e" stroke="#b85e54" stroke-width="3"/>
-          </svg>
-          <span class="float-bubble bubble-heart">🫀</span><span class="float-bubble bubble-lung">🫁</span><span class="float-bubble bubble-brain">🧠</span>
-        </div>
-        <div class="grass"></div>
+        <div class="hero-sun" aria-hidden="true">☀️</div>
+        <div class="hero-cloud cloud-a" aria-hidden="true"></div>
+        <div class="hero-cloud cloud-b" aria-hidden="true"></div>
+        <div class="hero-body" id="heroBody"></div>
+        <div class="grass" aria-hidden="true"></div>
         <div class="hero-label">Tubuh manusia itu luar biasa! ✨</div>
       </div>
     </section>
 
-    <section class="screen" id="mapScreen">
-      <div class="section-heading"><span class="eyebrow">PETA PETUALANGAN</span><h2>Pilih misimu, Penjelajah! 🧭</h2><p>Selesaikan level secara berurutan untuk membuka petualangan berikutnya.</p></div>
+    <!-- PETA MISI -->
+    <section class="screen" id="mapScreen" aria-labelledby="mapTitle">
+      <div class="section-heading">
+        <span class="eyebrow">PETA PETUALANGAN</span>
+        <h2 id="mapTitle">Pilih misimu, Penjelajah! 🧭</h2>
+        <p>Selesaikan level secara berurutan untuk membuka petualangan berikutnya.</p>
+      </div>
       <div class="level-grid" id="levelGrid"></div>
-      <button class="secondary-button" id="backHome">← Kembali ke awal</button>
+
+      <div class="badge-shelf">
+        <h3>🏅 Koleksi Lencana <span id="badgeCount">0/5</span></h3>
+        <div class="badge-row" id="badgeRow"></div>
+      </div>
+
+      <div class="map-actions">
+        <button class="secondary-button" id="backHome" type="button">← Kembali ke awal</button>
+        <button class="secondary-button" id="mapAtlas" type="button">📖 Kartu Organ</button>
+        <button class="text-button" id="resetProgress" type="button">↺ Ulang dari awal</button>
+      </div>
     </section>
 
-    <section class="screen" id="gameScreen">
-      <div class="game-top">
-        <button class="back-link" id="backMap">← Peta misi</button>
-        <div class="level-chip" id="levelChip">LEVEL 1/5</div>
-        <div class="score-pill">⭐ <span id="gameScore">0</span></div>
+    <!-- KARTU ORGAN -->
+    <section class="screen" id="atlasScreen" aria-labelledby="atlasTitle">
+      <div class="section-heading">
+        <span class="eyebrow">KARTU ORGAN</span>
+        <h2 id="atlasTitle">Kenalan dulu dengan organ tubuh 📖</h2>
+        <p>Baca kartu-kartu ini sebelum atau sesudah bermain. Ketuk 🔈 untuk mendengarkan.</p>
       </div>
-      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
-      <div class="game-heading"><h2 id="gameTitle">Misi</h2><p id="gameInstruction"></p></div>
+      <div class="atlas-grid" id="atlasGrid"></div>
+      <div class="map-actions">
+        <button class="secondary-button" id="atlasBack" type="button">← Kembali</button>
+      </div>
+    </section>
+
+    <!-- PERMAINAN -->
+    <section class="screen" id="gameScreen" aria-labelledby="gameTitle">
+      <div class="game-top">
+        <button class="back-link" id="backMap" type="button">← Peta misi</button>
+        <div class="level-chip" id="levelChip">LEVEL 1/5</div>
+        <div class="score-pill" title="Poin misi ini">⭐ <span id="gameScore">0</span></div>
+      </div>
+      <div class="progress-track" role="progressbar" aria-label="Kemajuan misi" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0" id="progressTrack">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+      <div class="game-heading">
+        <h2 id="gameTitle">Misi</h2>
+        <p id="gameInstruction"></p>
+      </div>
       <div id="gameStage" class="game-stage"></div>
       <div id="feedback" class="feedback" aria-live="polite"></div>
-      <div class="game-footer"><span id="taskCount">Tantangan 1/5</span><button class="secondary-button hidden" id="nextTask">Lanjut ➜</button></div>
+      <div class="game-footer">
+        <span id="taskCount">Tantangan 1/5</span>
+        <button class="big-button small hidden" id="nextTask" type="button">Lanjut ➜</button>
+      </div>
     </section>
 
-    <section class="screen" id="resultScreen">
+    <!-- HASIL -->
+    <section class="screen" id="resultScreen" aria-labelledby="resultTitle">
       <div class="result-card">
-        <div class="confetti" aria-hidden="true">🎉 ✨ 🎊 ⭐ 🎉</div>
-        <div class="result-medal" id="resultMedal">🏅</div>
+        <div class="result-medal" id="resultMedal" aria-hidden="true">🏅</div>
         <span class="eyebrow">MISI SELESAI!</span>
         <h2 id="resultTitle">Hebat sekali!</h2>
+        <div class="result-stars" id="resultStars" aria-label="Bintang"></div>
         <p id="resultText">Kamu berhasil menyelesaikan misi.</p>
         <div class="result-score"><span>Skor misi</span><strong id="missionScore">0</strong></div>
-        <div class="result-actions"><button class="big-button" id="continueButton">Lanjut ke misi berikutnya ➜</button><button class="secondary-button" id="resultMap">Kembali ke peta</button></div>
+        <div class="result-actions">
+          <button class="big-button" id="continueButton" type="button">Lanjut ke misi berikutnya ➜</button>
+          <button class="secondary-button" id="retryButton" type="button">↺ Main lagi</button>
+          <button class="secondary-button" id="resultMap" type="button">Kembali ke peta</button>
+        </div>
       </div>
     </section>
   </main>
+
   <footer>Jelajah Organ Tubuh • Media Pembelajaran IPA Kelas V SD</footer>
-  <div id="toast" class="toast" role="status"></div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <div id="confettiLayer" class="confetti-layer" aria-hidden="true"></div>
   <script src="script.js"></script>
 </body>
 </html>
